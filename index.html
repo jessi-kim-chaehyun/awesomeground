@@ -117,13 +117,7 @@
     color: var(--ink);
     line-height: 1.65;
     overflow-x: hidden;
-    padding-bottom: calc(92px + env(safe-area-inset-bottom));
-  }
-
-  @media (min-width: 900px) {
-    body {
-      padding-bottom: env(safe-area-inset-bottom);
-    }
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   img {
@@ -315,16 +309,19 @@
       width: 100%;
       justify-content: space-between;
       gap: 0;
-      overflow: visible;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
       border-top: 1px solid var(--line);
       margin-top: 4px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     .nav-links a {
       min-height: 42px;
-      padding: 0 3px;
-      font-size: 13px;
+      padding: 0 2px;
+      font-size: 12.5px;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
     .nav-links a::after {
       left: 2px;
@@ -1036,6 +1033,23 @@
     color: var(--ink-muted);
   }
 
+  .page-cta-bar {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .page-cta-bar .btn {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 13.5px;
+  }
+
   /* ── Wall-style Weekly Timetable ── */
   .timetable {
     border-top: 2px solid var(--ink);
@@ -1159,10 +1173,10 @@
     align-items: center;
   }
 
-  @media (min-width: 820px) {
+  @media (min-width: 900px) {
     .focus-layout {
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: 36px;
     }
   }
 
@@ -1221,17 +1235,38 @@
     margin-bottom: 2px;
   }
 
-  .focus-photo {
+  .focus-visual {
+    margin: 0;
     border-radius: var(--radius-photo);
     overflow: hidden;
-    aspect-ratio: 4 / 4.4;
-    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    background: #F6F2EB;
+    transition: opacity 0.16s ease;
   }
 
-  .focus-photo img {
+  .focus-visual-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #F6F2EB;
+    overflow: hidden;
+  }
+
+  .focus-visual-frame img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #F6F2EB;
+  }
+
+  .focus-caption {
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
   }
 
   /* ── 2027 AWESOME ZEN Showcase Spread ── */
@@ -1907,7 +1942,7 @@
 
   /* ── Footer ── */
   footer {
-    padding: 36px 0 42px;
+    padding: 36px 0 calc(104px + env(safe-area-inset-bottom));
     background: var(--bg);
     border-top: 1px solid var(--line);
     text-align: center;
@@ -1926,26 +1961,69 @@
     margin-bottom: 4px;
   }
 
-  /* ── Mobile sticky CTA ── */
-  .mobile-cta {
+  /* ── Floating Toss Booking CTA (all pages) ── */
+  .toss-float {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 50;
-    background: var(--bar-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--line);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 10px;
+    right: 24px;
+    bottom: 24px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(42, 35, 29, 0.2), 0 2px 6px rgba(42, 35, 29, 0.12);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
   }
 
-  @media (min-width: 900px) {
-    .mobile-cta {
+  .toss-float:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(42, 35, 29, 0.26), 0 3px 8px rgba(42, 35, 29, 0.14);
+  }
+
+  .toss-float:active {
+    transform: translateY(0) scale(0.98);
+    opacity: 0.92;
+  }
+
+  .toss-float-mobile {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .toss-float {
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .toss-float:hover {
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.36);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .toss-float {
+      left: 16px;
+      right: 16px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      width: auto;
+      min-height: 52px;
+      padding: 0 20px;
+      font-size: 14.5px;
+    }
+    .toss-float-desktop {
       display: none;
+    }
+    .toss-float-mobile {
+      display: inline;
     }
   }
   /* ── Multi-page Hash Router ── */
@@ -2357,6 +2435,31 @@
     color: var(--wood);
   }
 
+  .next-card-toss {
+    background: var(--cta-bg);
+    border-color: var(--cta-bg);
+  }
+
+  .next-card-toss:hover {
+    background: var(--cta-bg);
+    opacity: 0.92;
+  }
+
+  .next-card-toss .next-card-en,
+  .next-card-toss .next-arrow {
+    color: var(--cta-ink);
+    opacity: 0.66;
+  }
+
+  .next-card-toss strong {
+    color: var(--cta-ink);
+  }
+
+  .next-card-toss .next-card-sub {
+    color: var(--cta-ink);
+    opacity: 0.78;
+  }
+
   /* ── Footer Nav ── */
   .foot-nav {
     display: flex;
@@ -2426,6 +2529,7 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#home" data-nav="home">홈</a>
         <a href="#programs" data-nav="programs">프로그램</a>
+        <a href="#focus" data-nav="focus">맞춤 방향</a>
         <a href="#zen" data-nav="zen">지도자과정</a>
         <a href="#about" data-nav="about">대표원장</a>
         <a href="#visit" data-nav="visit">오시는 길</a>
@@ -2448,8 +2552,8 @@
           <h1 class="hero-title">AWESOME<br>GROUND</h1>
           <p class="hero-sub">Find your own ground.</p>
           <p class="hero-desc">
-            필라테스·요가·소매틱 테라피를 하나로 잇는 마포구 염리동의<br>
-            6층의 스튜디오입니다. 원하는 몸으로 원하는 삶을 살아갈 수 있도록,<br>
+            필라테스·요가·소매틱 테라피를 하나로 잇는 마포구<br>
+            염리동 소재의 6층 스튜디오입니다. 원하는 몸으로 원하는 삶을 살아갈 수 있도록,<br>
             몸의 감각과 마음의 결을 함께 살핍니다.
           </p>
           <div class="hero-actions">
@@ -2626,6 +2730,7 @@
         <div class="review-actions">
           <a class="btn btn-secondary" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener">네이버 리뷰 더 보기 →</a>
           <a class="btn btn-secondary" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener">오붓 리뷰 더 보기 →</a>
+          <a class="btn btn-primary" href="https://toss.place/_lb/jiY98Cemx" target="_blank" rel="noopener noreferrer">토스 예약하기 →</a>
         </div>
       </div>
     </section>
@@ -2690,10 +2795,22 @@
           <span class="next-card-sub">정규수업 · 1:1 퍼스널 · 8주 리셋 · 어썸데이 · 대관</span>
           <span class="next-arrow" aria-hidden="true">→</span>
         </a>
+        <a href="#focus" class="next-card">
+          <span class="next-card-en">FOCUS</span>
+          <strong>지금 내 몸에 맞는 방향</strong>
+          <span class="next-card-sub">항노화 · 거북목 · 성장기 · S라인 · 치료제</span>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
         <a href="#visit" class="next-card">
           <span class="next-card-en">VISIT</span>
           <strong>오시는 길 · 예약</strong>
           <span class="next-card-sub">예약 절차 · 이용 안내 · 지도 · 토스 예약</span>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://toss.place/_lb/jiY98Cemx" class="next-card next-card-toss" target="_blank" rel="noopener noreferrer">
+          <span class="next-card-en">TOSS BOOKING</span>
+          <strong>토스 예약하기</strong>
+          <span class="next-card-sub">원하는 수업을 토스에서 바로 예약하기</span>
           <span class="next-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -3041,8 +3158,18 @@
           </article>
 
         </div>
+
+        <div class="page-cta-bar">
+          <a href="#focus" class="btn btn-secondary">내 몸에 맞는 방향 5가지 보기 →</a>
+          <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer">토스 예약 바로가기 →</a>
+        </div>
       </div>
     </section>
+
+    </div>
+
+    <!-- ══ PAGE 3 · FOCUS (맞춤 방향) ══ -->
+    <div class="page" data-page="focus" hidden>
 
     <!-- ── Brochure 5 Focus Themes ── -->
     <section class="section" id="focus">
@@ -3082,16 +3209,24 @@
             </div>
           </div>
 
-          <div class="focus-photo">
-            <img src="studio-mirror.jpg" alt="어썸그라운드 스튜디오 거울과 기구 공간">
-          </div>
+          <figure class="focus-visual" id="focus-visual">
+            <div class="focus-visual-frame">
+              <img id="fp-img" src="focus-ageing.jpg" alt="항노화 대표 동작 — 롤업 · 산 자세" width="1100" height="619">
+            </div>
+            <figcaption class="focus-caption" id="fp-caption">대표 동작 · 롤업 · 산 자세</figcaption>
+          </figure>
+        </div>
+
+        <div class="page-cta-bar">
+          <a href="#programs" class="btn btn-secondary">5가지 프로그램 보기 →</a>
+          <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer">토스 예약 바로가기 →</a>
         </div>
       </div>
     </section>
 
     </div>
 
-    <!-- ══ PAGE 3 · ZEN ══ -->
+    <!-- ══ PAGE 4 · ZEN ══ -->
     <div class="page" data-page="zen" hidden>
 
     <!-- ── 2027 AWESOME ZEN Instructor Course Showcase ── -->
@@ -3184,7 +3319,7 @@
 
     </div>
 
-    <!-- ══ PAGE 4 · ABOUT ══ -->
+    <!-- ══ PAGE 5 · ABOUT ══ -->
     <div class="page" data-page="about" hidden>
 
     <!-- ── Director ── -->
@@ -3322,7 +3457,7 @@
 
     </div>
 
-    <!-- ══ PAGE 5 · VISIT ══ -->
+    <!-- ══ PAGE 6 · VISIT ══ -->
     <div class="page" data-page="visit" hidden>
 
     <!-- ── Booking Guide ── -->
@@ -3431,6 +3566,7 @@
       <nav class="foot-nav" aria-label="페이지 이동">
         <a href="#home">홈</a>
         <a href="#programs">프로그램</a>
+        <a href="#focus">맞춤 방향</a>
         <a href="#zen">지도자과정</a>
         <a href="#about">대표원장</a>
         <a href="#visit">오시는 길</a>
@@ -3440,11 +3576,11 @@
     </div>
   </footer>
 
-  <!-- Mobile sticky reservation bar -->
-  <div class="mobile-cta" aria-label="빠른 예약 및 문의">
-    <a href="tel:010-7591-1408" class="btn btn-secondary">전화 문의</a>
-    <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener">토스 예약</a>
-  </div>
+  <!-- Floating Toss booking CTA (all pages) -->
+  <a href="https://toss.place/_lb/jiY98Cemx" class="toss-float" target="_blank" rel="noopener noreferrer">
+    <span class="toss-float-desktop">토스 예약하기 →</span>
+    <span class="toss-float-mobile">토스 예약 바로가기 →</span>
+  </a>
 
 <script>
   // ── 5-Page Hash Router ──
@@ -3454,7 +3590,8 @@
     overview: { page: "home", el: "overview" },
     reviews: { page: "home", el: "reviews" },
     programs: { page: "programs" },
-    focus: { page: "programs", el: "focus" },
+    focus: { page: "focus" },
+    "맞춤방향": { page: "focus" },
     zen: { page: "zen" },
     "awesome-zen": { page: "zen", el: "awesome-zen" },
     about: { page: "about" },
@@ -3469,7 +3606,8 @@
   let lastHash = null;
 
   function resolveHash(raw) {
-    const key = (raw || "").replace(/^#/, "").trim();
+    let key = (raw || "").replace(/^#/, "").trim();
+    try { key = decodeURIComponent(key); } catch (e) {}
     if (!key) return { page: "home" };
     if (HASH_TARGETS[key]) return HASH_TARGETS[key];
     const progMatch = key.match(/^(?:programs?|prog)[\/-](regular|personal|reset|awesomeday|rental)$/);
@@ -3653,12 +3791,21 @@
 
   const fTabs = document.querySelectorAll(".focus-tab");
   const fPanel = document.getElementById("focus-panel");
+  const fVisual = document.getElementById("focus-visual");
   const elTitle = document.getElementById("fp-title");
   const elEn = document.getElementById("fp-en");
   const elTag = document.getElementById("fp-tag");
   const elDesc = document.getElementById("fp-desc");
   const elKey = document.getElementById("fp-key");
   const elMove = document.getElementById("fp-move");
+  const elImg = document.getElementById("fp-img");
+  const elCap = document.getElementById("fp-caption");
+
+  // Preload the 5 focus illustrations for instant tab switching
+  Object.keys(FOCUS).forEach(k => {
+    const im = new Image();
+    im.src = "focus-" + k + ".jpg";
+  });
 
   fTabs.forEach(tab => {
     tab.addEventListener("click", () => {
@@ -3667,6 +3814,7 @@
       if (!data) return;
       fTabs.forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
       fPanel.style.opacity = "0.4";
+      if (fVisual) fVisual.style.opacity = "0.35";
       setTimeout(() => {
         elTitle.textContent = data.title;
         elEn.textContent = data.en;
@@ -3674,7 +3822,13 @@
         elDesc.textContent = data.desc;
         elKey.textContent = data.key;
         elMove.textContent = data.move;
+        if (elImg) {
+          elImg.src = "focus-" + id + ".jpg";
+          elImg.alt = data.title + " 대표 동작 — " + data.move;
+        }
+        if (elCap) elCap.textContent = "대표 동작 · " + data.move;
         fPanel.style.opacity = "1";
+        if (fVisual) fVisual.style.opacity = "1";
       }, 90);
     });
   });
