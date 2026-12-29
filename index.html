@@ -2482,6 +2482,205 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  /* ── Hero Identity (4-point update) ── */
+  .hero-identity {
+    font-family: var(--serif-font);
+    font-size: clamp(18px, 2.6vw, 23px);
+    font-weight: 600;
+    line-height: 1.46;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .hero-identity-brand {
+    font-weight: 500;
+    color: var(--wood);
+  }
+
+  .hero-actions {
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .hero-actions .btn {
+    white-space: nowrap;
+  }
+
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+    transition: color 0.16s ease, text-decoration-color 0.16s ease;
+  }
+
+  .hero-link:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  /* ── Who It's For ── */
+  .who-head {
+    margin-bottom: 26px;
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .who-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  .who-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 22px 18px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .who-num {
+    font-family: var(--display-font);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--wood);
+  }
+
+  .who-title {
+    font-family: var(--serif-font);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .who-desc {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  .who-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--wood-dark);
+  }
+
+  .who-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── 2027 AWESOME ZEN Teaser Band ── */
+  .zen-teaser-band {
+    background: var(--zen-bg);
+    color: var(--zen-ink);
+    padding: 52px 0;
+  }
+
+  @media (min-width: 900px) {
+    .zen-teaser-band {
+      padding: 64px 0;
+    }
+  }
+
+  .zen-teaser-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  @media (min-width: 860px) {
+    .zen-teaser-inner {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+  }
+
+  .zen-teaser-label {
+    display: block;
+    font-family: var(--display-font);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--zen-accent);
+    margin-bottom: 10px;
+  }
+
+  .zen-teaser-title {
+    font-family: var(--serif-font);
+    font-size: clamp(22px, 3.4vw, 32px);
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    color: var(--zen-ink);
+    word-break: keep-all;
+  }
+
+  .zen-teaser-desc {
+    margin-top: 10px;
+    max-width: 600px;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--zen-soft);
+    word-break: keep-all;
+  }
+
+  .zen-teaser-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .zen-teaser-actions .btn {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 860px) {
+    .zen-teaser-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  /* ── Director Instagram Link ── */
+  .director-ig {
+    margin-top: 14px;
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
 </style>
 </head>
 <body>
@@ -2551,14 +2750,16 @@
         <div class="hero-copy">
           <h1 class="hero-title">AWESOME<br>GROUND</h1>
           <p class="hero-sub">Find your own ground.</p>
+          <p class="hero-identity">더 나은 몸으로, 더 나다운 일상 <span class="hero-identity-brand">— 어썸그라운드</span></p>
           <p class="hero-desc">
             필라테스·요가·소매틱 테라피를 하나로 잇는 마포구<br>
             염리동 소재의 6층 스튜디오입니다. 원하는 몸으로 원하는 삶을 살아갈 수 있도록,<br>
             몸의 감각과 마음의 결을 함께 살핍니다.
           </p>
           <div class="hero-actions">
-            <a href="#programs" class="btn btn-primary">5가지 프로그램 보기</a>
-            <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-secondary" target="_blank" rel="noopener">토스 예약하기</a>
+            <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer">토스 예약하기</a>
+            <a href="#visit" class="btn btn-secondary">상담·예약 문의</a>
+            <a href="#programs" class="hero-link">5가지 프로그램 보기 →</a>
           </div>
           <div class="hero-meta">
             <div class="hero-meta-item">
@@ -2574,6 +2775,36 @@
               <span>AWESOME ZEN 과정</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Who It's For ── -->
+    <section class="section who-section" id="for-whom">
+      <div class="wrap">
+        <div class="section-head who-head">
+          <span class="reviews-kicker">WHO IT'S FOR</span>
+          <h2 class="section-title">이런 분께</h2>
+        </div>
+        <div class="who-grid">
+          <article class="who-card">
+            <span class="who-num">01</span>
+            <h3 class="who-title">번아웃·긴장 많은 직장인</h3>
+            <p class="who-desc">오래 앉아 굳은 목·어깨와 긴장된 일상을 호흡과 소매틱 움직임으로 부드럽게 풀어 줍니다.</p>
+            <a class="who-link" href="#focus">맞춤 방향 보기 →</a>
+          </article>
+          <article class="who-card">
+            <span class="who-num">02</span>
+            <h3 class="who-title">몸의 감각을 되찾고 싶은 분</h3>
+            <p class="who-desc">억지로 밀어붙이는 운동 대신, 내 몸의 정렬과 신호를 알아차리며 나만의 속도로 움직입니다.</p>
+            <a class="who-link" href="#programs">프로그램 보기 →</a>
+          </article>
+          <article class="who-card">
+            <span class="who-num">03</span>
+            <h3 class="who-title">가르치는 일을 준비하는 분</h3>
+            <p class="who-desc">2027년 4월 AWESOME ZEN 매트 지도자과정으로 요가·필라테스·소매틱 기반의 티칭 언어를 함께 탐구합니다.</p>
+            <a class="who-link" href="#zen">지도자과정 보기 →</a>
+          </article>
         </div>
       </div>
     </section>
@@ -2600,7 +2831,7 @@
                 <span>/ 5.0 · 8개 리뷰</span>
               </div>
             </div>
-            <a class="review-more-inline" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener">오붓에서 보기 →</a>
+            <a class="review-more-inline" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener noreferrer">오붓에서 보기 →</a>
           </div>
 
           <div class="review-grid">
@@ -2640,7 +2871,7 @@
                 <span>· 방문자 리뷰 16건</span>
               </div>
             </div>
-            <a class="review-more-inline" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener">네이버에서 보기 →</a>
+            <a class="review-more-inline" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener noreferrer">네이버에서 보기 →</a>
           </div>
 
           <div class="review-keywords">
@@ -2728,8 +2959,8 @@
         </div>
 
         <div class="review-actions">
-          <a class="btn btn-secondary" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener">네이버 리뷰 더 보기 →</a>
-          <a class="btn btn-secondary" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener">오붓 리뷰 더 보기 →</a>
+          <a class="btn btn-secondary" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener noreferrer">네이버 리뷰 더 보기 →</a>
+          <a class="btn btn-secondary" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener noreferrer">오붓 리뷰 더 보기 →</a>
           <a class="btn btn-primary" href="https://toss.place/_lb/jiY98Cemx" target="_blank" rel="noopener noreferrer">토스 예약하기 →</a>
         </div>
       </div>
@@ -2782,6 +3013,21 @@
             <span class="ov-price">최소 2시간 5만원</span>
             <span class="ov-arrow"><svg class="glyph"><use href="#glyph-arrow-right"></use></svg></span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2027 AWESOME ZEN · Teacher Training Course Teaser Band ── -->
+    <section class="zen-teaser-band" aria-labelledby="zen-teaser-title">
+      <div class="wrap zen-teaser-inner">
+        <div class="zen-teaser-copy">
+          <span class="zen-teaser-label">2027.04 · TEACHER TRAINING COURSE</span>
+          <h2 class="zen-teaser-title" id="zen-teaser-title">2027년 4월 MATWORK Teacher Training Course</h2>
+          <p class="zen-teaser-desc">AWESOME ZEN — 몸을 억지로 바꾸는 움직임이 아니라, 느끼고 알아차리며 조금씩 깨어나는 움직임의 과정입니다.</p>
+        </div>
+        <div class="zen-teaser-actions">
+          <a href="#zen" class="btn btn-zen-primary">과정 안내 보기 →</a>
+          <a href="https://www.instagram.com/awesomezen.matwork/" class="btn btn-zen-secondary" target="_blank" rel="noopener noreferrer">Instagram @awesomezen.matwork →</a>
         </div>
       </div>
     </section>
@@ -2848,7 +3094,7 @@
             <div class="prog-top">
               <div class="prog-kicker-row">
                 <span class="prog-en">01 · MOVEMENT CLASS &amp; TIMETABLE</span>
-                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/Dgh9LTWkzIq/" target="_blank" rel="noopener">인스타 원문 보기</a>
+                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/Dgh9LTWkzIq/" target="_blank" rel="noopener noreferrer">인스타 원문 보기</a>
               </div>
               <h3 class="prog-title">정규수업</h3>
               <p class="prog-tagline">매번 같은 시간, 같은 공간에서 내 몸의 상태를 감각하는 루틴</p>
@@ -2932,13 +3178,13 @@
               </div>
               <p class="tt-image-note">
                 원하시는 요일과 시간대를 문자(010-7591-1408) 또는 예약 링크로 남겨 주시면 잔여 자리를 안내해 드립니다.
-                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/DhDUIbAzpcQ/" target="_blank" rel="noopener" style="margin-left:6px;">시간표 인스타 보기</a>
+                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/DhDUIbAzpcQ/" target="_blank" rel="noopener noreferrer" style="margin-left:6px;">시간표 인스타 보기</a>
               </p>
             </div>
 
             <div class="prog-foot-actions">
               <span class="prog-foot-note">상담 후 내 몸과 일정에 맞는 회차와 시간대를 함께 골라 드립니다.</span>
-              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener">멤버십 · 시간대 문의</a>
+              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer">멤버십 · 시간대 문의</a>
             </div>
           </article>
 
@@ -2947,7 +3193,7 @@
             <div class="prog-top">
               <div class="prog-kicker-row">
                 <span class="prog-en">02 · PERSONAL CLASS</span>
-                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/DgsJXp-k955/" target="_blank" rel="noopener">인스타 원문 보기</a>
+                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/DgsJXp-k955/" target="_blank" rel="noopener noreferrer">인스타 원문 보기</a>
               </div>
               <h3 class="prog-title">1:1 퍼스널 클래스</h3>
               <p class="prog-tagline">나에게 꼭 맞는 웰니스 처방 · 나를 만나는 3-step 프로세스</p>
@@ -3008,7 +3254,7 @@
 
             <div class="prog-foot-actions">
               <span class="prog-foot-note">일정 조율 후 사전 심리검사 링크를 먼저 보내 드립니다.</span>
-              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener">1:1 세션 예약하기</a>
+              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer">1:1 세션 예약하기</a>
             </div>
           </article>
 
@@ -3017,7 +3263,7 @@
             <div class="prog-top">
               <div class="prog-kicker-row">
                 <span class="prog-en">03 · 8 WEEKS RESET PACKAGE</span>
-                <a class="prog-ig-link" href="https://www.instagram.com/pilatesoma.kr/p/DgsQhOTmnkJ/" target="_blank" rel="noopener">인스타 원문 보기</a>
+                <a class="prog-ig-link" href="https://www.instagram.com/pilatesoma.kr/p/DgsQhOTmnkJ/" target="_blank" rel="noopener noreferrer">인스타 원문 보기</a>
               </div>
               <h3 class="prog-title">8주 리셋 패키지</h3>
               <p class="prog-tagline">1:1 퍼스널 클래스 참여자 전용 · 몸이 기억하는 최소한의 시간 8주</p>
@@ -3077,7 +3323,7 @@
 
             <div class="prog-foot-actions">
               <span class="prog-foot-note">1:1 퍼스널 클래스 참여 후 개인 맞춤으로 안내됩니다.</span>
-              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener">리셋 패키지 문의</a>
+              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer">리셋 패키지 문의</a>
             </div>
           </article>
 
@@ -3086,7 +3332,7 @@
             <div class="prog-top">
               <div class="prog-kicker-row">
                 <span class="prog-en">04 · AWESOME DAY</span>
-                <a class="prog-ig-link" href="https://www.instagram.com/pilatesoma.kr/p/Dgq_YB1D1sk/" target="_blank" rel="noopener">인스타 원문 보기</a>
+                <a class="prog-ig-link" href="https://www.instagram.com/pilatesoma.kr/p/Dgq_YB1D1sk/" target="_blank" rel="noopener noreferrer">인스타 원문 보기</a>
               </div>
               <h3 class="prog-title">어썸데이</h3>
               <p class="prog-tagline">한 달에 하루, 살아 있는 몸의 감각으로 삶과 만나는 날</p>
@@ -3112,7 +3358,7 @@
 
             <div class="prog-foot-actions">
               <span class="prog-foot-note">다음 어썸데이 일정과 모집 소식은 인스타그램에 가장 먼저 올라옵니다.</span>
-              <a href="https://www.instagram.com/awesome.ground/" class="btn btn-primary" target="_blank" rel="noopener">인스타 소식 보기</a>
+              <a href="https://www.instagram.com/awesome.ground/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">인스타 소식 보기</a>
             </div>
           </article>
 
@@ -3121,7 +3367,7 @@
             <div class="prog-top">
               <div class="prog-kicker-row">
                 <span class="prog-en">05 · AWESOME GROUND RENTAL</span>
-                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/DgwIRRPE67u/" target="_blank" rel="noopener">인스타 원문 보기</a>
+                <a class="prog-ig-link" href="https://www.instagram.com/awesome.ground/p/DgwIRRPE67u/" target="_blank" rel="noopener noreferrer">인스타 원문 보기</a>
               </div>
               <h3 class="prog-title">스튜디오 공간 대관</h3>
               <p class="prog-tagline">마포 한가운데, 6층 채광 좋은 편안한 아지트 공간</p>
@@ -3153,7 +3399,7 @@
 
             <div class="prog-foot-actions">
               <span class="prog-foot-note">원하시는 날짜, 시간, 인원, 용도를 함께 보내 주시면 빠르게 확인해 드립니다.</span>
-              <a href="https://litt.ly/a.ground" class="btn btn-primary" target="_blank" rel="noopener">대관 가능 문의</a>
+              <a href="https://litt.ly/a.ground" class="btn btn-primary" target="_blank" rel="noopener noreferrer">대관 가능 문의</a>
             </div>
           </article>
 
@@ -3310,8 +3556,9 @@
             확정되는 내용은 공식 채널을 통해 순차적으로 안내됩니다.
           </p>
           <div class="zen-actions">
-            <a href="https://litt.ly/a.ground" class="btn btn-zen-primary" target="_blank" rel="noopener">사전 알림·문의 채널</a>
+            <a href="https://litt.ly/a.ground" class="btn btn-zen-primary" target="_blank" rel="noopener noreferrer">사전 알림·문의 채널</a>
             <a href="tel:010-7591-1408" class="btn btn-zen-secondary">과정 전화 문의</a>
+            <a href="https://www.instagram.com/awesomezen.matwork/" class="btn btn-zen-secondary" target="_blank" rel="noopener noreferrer">Instagram @awesomezen.matwork</a>
           </div>
         </div>
       </div>
@@ -3345,6 +3592,7 @@
               <span class="director-pill">WPI 심리상담 전문가</span>
               <span class="director-pill">국방부 · 건보공단 출강</span>
             </div>
+            <a class="btn btn-secondary director-ig" href="https://www.instagram.com/pilatesoma.kr/" target="_blank" rel="noopener noreferrer">Instagram @pilatesoma.kr →</a>
             <p class="director-quote">
               “원하는 몸으로 원하는 삶을 살아가는 것.<br>
               이것이 바로 필라테스의 창시자인 조셉 필라테스가 말한 ‘Return to Life’이자, 어썸그라운드가 당신과 함께 만들고 싶은 변화입니다. 당신의 몸을 있는 그대로 이해하고, 원하는 삶으로 나아가는 그 길에 든든한 바탕이 되어 늘 함께하겠습니다.”
@@ -3507,15 +3755,15 @@
           <div class="map-box">
             <iframe src="https://maps.google.com/maps?q=37.545888,126.945842&amp;hl=ko&amp;z=16&amp;output=embed" title="어썸그라운드 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <div class="map-links">
-              <a href="https://naver.me/F1aHKYlz" class="map-link" target="_blank" rel="noopener">
+              <a href="https://naver.me/F1aHKYlz" class="map-link" target="_blank" rel="noopener noreferrer">
                 <svg class="glyph" aria-hidden="true"><use href="#glyph-pin"></use></svg>
                 네이버 지도
               </a>
-              <a href="https://place.map.kakao.com/1807132499" class="map-link" target="_blank" rel="noopener">
+              <a href="https://place.map.kakao.com/1807132499" class="map-link" target="_blank" rel="noopener noreferrer">
                 <svg class="glyph" aria-hidden="true"><use href="#glyph-pin"></use></svg>
                 카카오맵
               </a>
-              <a href="https://maps.google.com/?cid=11586982249160168031&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" class="map-link" target="_blank" rel="noopener">
+              <a href="https://maps.google.com/?cid=11586982249160168031&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" class="map-link" target="_blank" rel="noopener noreferrer">
                 Google 지도
               </a>
             </div>
@@ -3538,20 +3786,20 @@
             </div>
 
             <div class="contact-ctas">
-              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener" style="width:100%;">
+              <a href="https://toss.place/_lb/jiY98Cemx" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="width:100%;">
                 <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
                 토스 예약으로 바로 이동
               </a>
               <div class="contact-ctas-row">
-                <a href="https://litt.ly/a.ground" class="btn btn-secondary" target="_blank" rel="noopener" style="padding:0 12px;">리틀리 문의</a>
+                <a href="https://litt.ly/a.ground" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" style="padding:0 12px;">리틀리 문의</a>
                 <a href="tel:010-7591-1408" class="btn btn-secondary" style="padding:0 12px;">전화 걸기</a>
               </div>
             </div>
 
             <div class="sns-links">
-              <a href="https://www.instagram.com/awesome.ground/" target="_blank" rel="noopener">@awesome.ground</a>
-              <a href="https://www.instagram.com/pilatesoma.kr/" target="_blank" rel="noopener">@pilatesoma.kr</a>
-              <a href="https://litt.ly/a.ground" target="_blank" rel="noopener">litt.ly/a.ground</a>
+              <a href="https://www.instagram.com/awesome.ground/" target="_blank" rel="noopener noreferrer">@awesome.ground</a>
+              <a href="https://www.instagram.com/pilatesoma.kr/" target="_blank" rel="noopener noreferrer">@pilatesoma.kr</a>
+              <a href="https://litt.ly/a.ground" target="_blank" rel="noopener noreferrer">litt.ly/a.ground</a>
             </div>
           </div>
         </div>
