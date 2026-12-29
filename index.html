@@ -226,6 +226,7 @@
   }
 
   .nav-links a {
+    position: relative;
     white-space: nowrap;
     min-height: 44px;
     display: inline-flex;
@@ -233,13 +234,45 @@
     transition: color 0.16s ease;
   }
 
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--sage), var(--wood));
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0.9;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
   .nav-links a:hover,
   .nav-links a:active {
     color: var(--ink);
   }
 
+  .nav-links a:hover::after {
+    transform: scaleX(0.5);
+    opacity: 0.55;
+  }
+
+  .nav-links a.is-active,
+  .nav-links a[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-links a.is-active::after,
+  .nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
   .nav-reserve {
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
@@ -259,13 +292,58 @@
     opacity: 0.9;
   }
 
+  @media (max-width: 859.98px) {
+    .topbar-inner {
+      flex-wrap: wrap;
+      align-items: center;
+      min-height: 0;
+      gap: 0 12px;
+      padding-top: 8px;
+    }
+    .brand {
+      padding: 2px 0 4px;
+    }
+    .nav-reserve {
+      min-height: 36px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      margin-left: auto;
+    }
+    .nav-links {
+      order: 3;
+      flex: 0 0 100%;
+      width: 100%;
+      justify-content: space-between;
+      gap: 0;
+      overflow: visible;
+      border-top: 1px solid var(--line);
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    .nav-links a {
+      min-height: 42px;
+      padding: 0 3px;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links a::after {
+      left: 2px;
+      right: 2px;
+      bottom: 4px;
+    }
+  }
+
+  @media (max-width: 359.98px) {
+    .nav-links a {
+      padding: 0 1px;
+      font-size: 12px;
+    }
+  }
+
   @media (min-width: 860px) {
     .nav-links {
       gap: 24px;
       font-size: 14px;
-    }
-    .nav-reserve {
-      display: inline-flex;
     }
   }
 
@@ -1860,6 +1938,437 @@
       display: none;
     }
   }
+  /* ── Multi-page Hash Router ── */
+  .page[hidden] {
+    display: none !important;
+  }
+
+  .page.is-entering {
+    animation: pageFade 0.34s ease both;
+  }
+
+  @keyframes pageFade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page.is-entering {
+      animation: none;
+    }
+  }
+
+  .page > section:last-child {
+    border-bottom: none;
+  }
+
+  #reviews,
+  #overview,
+  #focus,
+  #awesome-zen,
+  #director,
+  #guide,
+  #location {
+    scroll-margin-top: 76px;
+  }
+
+  @media (max-width: 859.98px) {
+    #reviews,
+    #overview,
+    #focus,
+    #awesome-zen,
+    #director,
+    #guide,
+    #location {
+      scroll-margin-top: 112px;
+    }
+  }
+
+  /* ── Member Reviews ── */
+  .reviews-kicker {
+    display: inline-block;
+    font-family: var(--display-font);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--wood);
+    margin-bottom: 10px;
+  }
+
+  .reviews-head {
+    margin-bottom: 28px;
+  }
+
+  .review-block {
+    margin-top: 28px;
+  }
+
+  .review-block + .review-block {
+    margin-top: 34px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .review-block-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+
+  .review-source {
+    display: block;
+    font-family: var(--serif-font);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .review-block-sub {
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .review-score {
+    margin-top: 5px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .review-score strong {
+    font-family: var(--display-font);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .review-stars {
+    color: var(--wood);
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .review-more-inline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .review-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  .review-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px 16px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .review-card::before {
+    content: "\201C";
+    position: absolute;
+    top: 6px;
+    right: 16px;
+    font-family: var(--display-font);
+    font-size: 52px;
+    line-height: 1;
+    color: var(--blush);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .review-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 30px;
+  }
+
+  .review-tag {
+    display: inline-block;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--blush-soft);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wood-dark);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+
+  .review-quote {
+    margin: 0;
+    font-family: var(--serif-font);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.78;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .review-meta {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .review-meta span + span::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--ink-muted);
+  }
+
+  .review-keywords {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-card);
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .review-keywords-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .review-keywords-label em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-left: 6px;
+  }
+
+  .keyword-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .keyword-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .keyword-chip b {
+    font-family: var(--display-font);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--wood-dark);
+  }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .voice-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  .voice-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 20px 18px;
+    border-radius: var(--radius-card);
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+  }
+
+  .voice-num {
+    font-family: var(--display-font);
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    opacity: 0.62;
+  }
+
+  .voice-quote {
+    margin: 0;
+    font-family: var(--serif-font);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.46;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+
+  .voice-desc {
+    font-size: 13px;
+    line-height: 1.72;
+    opacity: 0.82;
+    word-break: keep-all;
+  }
+
+  .review-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .review-actions .btn {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  /* ── Home Next-Page Cards ── */
+  .next-page-section {
+    padding: 28px 0 64px;
+  }
+
+  @media (min-width: 900px) {
+    .next-page-section {
+      padding: 36px 0 80px;
+    }
+  }
+
+  .next-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .next-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  .next-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 20px 54px 20px 22px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: background-color 0.18s ease, transform 0.14s ease;
+  }
+
+  .next-card:hover {
+    background: var(--surface-strong);
+  }
+
+  .next-card:active {
+    transform: scale(0.99);
+  }
+
+  .next-card-en {
+    font-family: var(--display-font);
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: var(--wood);
+  }
+
+  .next-card strong {
+    font-family: var(--serif-font);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .next-card-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .next-arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--wood);
+  }
+
+  /* ── Footer Nav ── */
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 18px;
+    margin: 4px 0 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .foot-nav a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .foot-nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 </style>
 </head>
 <body>
@@ -1900,23 +2409,25 @@
   <!-- ── Top Navigation ── -->
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="brand" aria-label="어썸그라운드 맨 위로">
+      <a href="#home" class="brand" aria-label="어썸그라운드 홈으로">
         <span class="brand-en">AWESOME GROUND</span>
         <span class="brand-ko">필라테스 요가 소매틱테라피</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#overview">한눈에 보기</a>
-        <a href="#programs">프로그램</a>
-        <a href="#focus">맞춤 방향</a>
-        <a href="#awesome-zen">지도자과정</a>
-        <a href="#director">대표원장</a>
-        <a href="#visit">오시는 길</a>
+        <a href="#home" data-nav="home">홈</a>
+        <a href="#programs" data-nav="programs">프로그램</a>
+        <a href="#zen" data-nav="zen">지도자과정</a>
+        <a href="#about" data-nav="about">대표원장</a>
+        <a href="#visit" data-nav="visit">오시는 길</a>
       </nav>
-      <a href="https://toss.place/_lb/jiY98Cemx" class="nav-reserve" target="_blank" rel="noopener">예약·상담</a>
+      <a href="#visit" class="nav-reserve">예약·상담</a>
     </div>
   </header>
 
   <main id="top">
+    <!-- ══ PAGE 1 · HOME ══ -->
+    <div class="page" data-page="home">
+
     <!-- ── Hero Spread ── -->
     <section class="hero">
       <div class="wrap hero-grid">
@@ -1953,13 +2464,169 @@
       </div>
     </section>
 
+    <!-- ── Member Reviews (실제 검증된 후기만) ── -->
+    <section class="section section-alt reviews-section" id="reviews">
+      <div class="wrap">
+        <div class="section-head reviews-head">
+          <span class="reviews-kicker">MEMBER VOICES</span>
+          <h2 class="section-title">회원님들이 남겨 주신 이야기</h2>
+          <p class="section-lead">
+            직접 다녀가신 분들의 방문자 리뷰와, 수업이 끝난 직후 가장 자주 듣는 한마디를 그대로 담았습니다.
+          </p>
+        </div>
+
+        <!-- A. 오붓(Obud) 실제 방문자 리뷰 -->
+        <div class="review-block">
+          <div class="review-block-head">
+            <div>
+              <span class="review-source">오붓(Obud) 방문자 리뷰</span>
+              <div class="review-score">
+                <span class="review-stars" aria-hidden="true">★★★★★</span>
+                <strong>4.9</strong>
+                <span>/ 5.0 · 8개 리뷰</span>
+              </div>
+            </div>
+            <a class="review-more-inline" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener">오붓에서 보기 →</a>
+          </div>
+
+          <div class="review-grid">
+            <article class="review-card">
+              <div class="review-card-head">
+                <span class="review-tag">어썸 필라테스</span>
+                <span class="review-stars" aria-label="5점 만점에 5.0점">★★★★★ 5.0</span>
+              </div>
+              <blockquote class="review-quote">"선생님의 에너지가 정말 활기차고 밝으셔서 저도 덩달아 같이 에너지가 충전되고 웃음이 나오는 시간이었어요!! 개인의 몸에 맞추어 시퀀스를 짜주시고 세심하게 잘 봐주십니다 ♡"</blockquote>
+              <div class="review-meta">
+                <span>x********님</span>
+                <span>2026.12.19</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="review-card-head">
+                <span class="review-tag">어썸 스트레칭 · 2번째 방문</span>
+                <span class="review-stars" aria-label="5점 만점에 5.0점">★★★★★ 5.0</span>
+              </div>
+              <blockquote class="review-quote">"두번째 방문입니다. 샘의 밝은 에너지와 센터의 화사한 기운덕에 힐링받고 갑니다. 운좋게 1대1 수업 받게 되어서 저에게 맞춤 수업 해주시니 운동후 개운함도 크고 만족도도 더 높은것같아요. 또 재방문할께요💕"</blockquote>
+              <div class="review-meta">
+                <span>h*******님</span>
+                <span>2026.10.03</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- B. 네이버 플레이스 방문자 리뷰 -->
+        <div class="review-block">
+          <div class="review-block-head">
+            <div>
+              <span class="review-source">네이버 플레이스 방문자 리뷰</span>
+              <div class="review-score">
+                <span class="review-stars" aria-hidden="true">★★★★★</span>
+                <strong>리뷰 32</strong>
+                <span>· 방문자 리뷰 16건</span>
+              </div>
+            </div>
+            <a class="review-more-inline" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener">네이버에서 보기 →</a>
+          </div>
+
+          <div class="review-keywords">
+            <div class="review-keywords-label">이런 점이 좋았어요<em>16회 · 15명 참여</em></div>
+            <div class="keyword-chips">
+              <span class="keyword-chip"><span>맞춤 케어를 잘해줘요</span><b>13</b></span>
+              <span class="keyword-chip"><span>자세를 꼼꼼히 봐주세요</span><b>13</b></span>
+              <span class="keyword-chip"><span>친절해요</span><b>12</b></span>
+              <span class="keyword-chip"><span>시설이 깔끔해요</span><b>11</b></span>
+              <span class="keyword-chip"><span>선생님 실력이 좋아요</span><b>10</b></span>
+            </div>
+          </div>
+
+          <div class="review-grid">
+            <article class="review-card">
+              <div class="review-card-head">
+                <span class="review-tag">산후 · 맞춤 회복</span>
+                <span class="review-stars" aria-label="5점 만점에 5.0점">★★★★★ 5.0</span>
+              </div>
+              <blockquote class="review-quote">"출산하고 4년 동안 붓기가 안 빠져서 등록했는데 다녀오면 마사지 받은 것처럼 몸이 시원해요. 직업과 하루일정까지 고려해서 맞춤으로 매일 다른 운동을 시켜주십니다. 아직 세 번째밖에 안 했는데 전·후 차이가 너무 커요."</blockquote>
+              <div class="review-meta">
+                <span>2026.08.20</span>
+                <span>네이버 영수증 인증</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="review-card-head">
+                <span class="review-tag">부부 듀엣 · 자세 개선</span>
+                <span class="review-stars" aria-label="5점 만점에 5.0점">★★★★★ 5.0</span>
+              </div>
+              <blockquote class="review-quote">"수업한 지 3달쯤 넘어가고 있어요. 뻣뻣한 남편과 주말 듀엣수업도 추가했는데, 안 좋았던 자세와 허리·골반에 힘이 생겨 덜 아프니 살 것 같습니다."</blockquote>
+              <div class="review-meta">
+                <span>2026.04.07</span>
+                <span>네이버 영수증 인증</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="review-card-head">
+                <span class="review-tag">장기 재등록 · 공간</span>
+              </div>
+              <blockquote class="review-quote">"매번 재등록하게 되는 곳입니다. 밖의 풍경이 좋아 운동 전부터 마음이 편안해지고, 수업 시간만큼은 누가 나에게 온전히 집중해 주는구나 하는 안정감이 듭니다."</blockquote>
+              <div class="review-meta">
+                <span>2026.04.04</span>
+                <span>네이버 예약 인증</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="review-card-head">
+                <span class="review-tag">입문 · 부상 케어</span>
+              </div>
+              <blockquote class="review-quote">"필라테스는 처음이고 발목 부상 경험이 있는데 컨디션과 상태를 꼼꼼하게 체크하고 지도해 주셔서 너무 좋았습니다. 기구 이름과 사용 목적도 잘 알려주셔서 틈새 지식도 얻어 가요."</blockquote>
+              <div class="review-meta">
+                <span>2026.02.21</span>
+                <span>네이버 예약 인증</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- C. 수업 후 가장 많이 듣는 회원님들의 한마디 -->
+        <div class="review-block">
+          <div class="review-block-head">
+            <div>
+              <span class="review-source">수업 후 가장 많이 듣는 회원님들의 한마디</span>
+              <p class="review-block-sub">어썸그라운드 수업이 끝난 직후 자주 건네주시는 말 세 가지</p>
+            </div>
+          </div>
+          <div class="voice-grid">
+            <article class="voice-card">
+              <span class="voice-num">01</span>
+              <blockquote class="voice-quote">"선생님, 저 갑자기 배고파요!"</blockquote>
+              <p class="voice-desc">오늘따라 속이 뻥 뚫린 느낌. 호흡과 이완으로 복부와 순환을 깨우는 시간.</p>
+            </article>
+            <article class="voice-card">
+              <span class="voice-num">02</span>
+              <blockquote class="voice-quote">"노곤노곤, 집 가서 바로 잘래요."</blockquote>
+              <p class="voice-desc">하루 종일 높았던 긴장을 내려놓고 신경계가 쉬어도 된다고 느끼는 회복 시간.</p>
+            </article>
+            <article class="voice-card">
+              <span class="voice-num">03</span>
+              <blockquote class="voice-quote">"어? 시간이 벌써 이렇게 됐어요?"</blockquote>
+              <p class="voice-desc">우리에게 50분은 너무 빠르다는 말. 오직 내 숨과 몸에만 집중하는 힐링 시간.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="review-actions">
+          <a class="btn btn-secondary" href="https://naver.me/F1aHKYlz" target="_blank" rel="noopener">네이버 리뷰 더 보기 →</a>
+          <a class="btn btn-secondary" href="https://www.obud.co/place/awesome-ground" target="_blank" rel="noopener">오붓 리뷰 더 보기 →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Overview Summary Table ── -->
     <section class="section" id="overview">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title">프로그램 한눈에 보기</h2>
           <p class="section-lead">
-            원하는 항목을 누르면 아래 상세 안내와 공식 가격표가 바로 열립니다.
+            원하는 항목을 누르면 프로그램 페이지에서 해당 상세 안내와 공식 가격표가 바로 열립니다.
           </p>
         </div>
 
@@ -2004,8 +2671,30 @@
       </div>
     </section>
 
-    <!-- ── 6 Individual Programs Explorer ── -->
-    <section class="section section-alt" id="programs">
+    <!-- ── Next Page Cards ── -->
+    <section class="section next-page-section" aria-label="다음 페이지 안내">
+      <div class="wrap next-grid">
+        <a href="#programs" class="next-card">
+          <span class="next-card-en">PROGRAMS</span>
+          <strong>프로그램 자세히 보기</strong>
+          <span class="next-card-sub">정규수업 · 1:1 퍼스널 · 8주 리셋 · 어썸데이 · 대관</span>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#visit" class="next-card">
+          <span class="next-card-en">VISIT</span>
+          <strong>오시는 길 · 예약</strong>
+          <span class="next-card-sub">예약 절차 · 이용 안내 · 지도 · 토스 예약</span>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <!-- ══ PAGE 2 · PROGRAMS ══ -->
+    <div class="page" data-page="programs" hidden>
+
+    <!-- ── 5 Individual Programs Explorer ── -->
+    <section class="section section-alt" id="section-programs">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title">어썸그라운드 프로그램 안내</h2>
@@ -2390,6 +3079,11 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- ══ PAGE 3 · ZEN ══ -->
+    <div class="page" data-page="zen" hidden>
+
     <!-- ── 2027 AWESOME ZEN Instructor Course Showcase ── -->
     <section class="zen-section" id="awesome-zen">
       <div class="wrap">
@@ -2478,6 +3172,11 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- ══ PAGE 4 · ABOUT ══ -->
+    <div class="page" data-page="about" hidden>
+
     <!-- ── Director ── -->
     <section class="section section-alt" id="director">
       <div class="wrap">
@@ -2511,10 +3210,10 @@
           </div>
         </div>
 
-        <details class="director-cv">
+        <details class="director-cv" open>
           <summary>
             <span class="director-cv-trigger-main">
-              <span class="director-cv-trigger-title">경력 · 자격 · 출강 이력 보기</span>
+              <span class="director-cv-trigger-title">경력 · 자격 · 출강 이력</span>
               <span class="director-cv-trigger-sub">주요 경력 · 공공·외부 출강 · 핵심 자격 7 · 워크샵 연수</span>
             </span>
             <span class="director-cv-chevron" aria-hidden="true">
@@ -2611,14 +3310,25 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- ══ PAGE 5 · VISIT ══ -->
+    <div class="page" data-page="visit" hidden>
+
     <!-- ── Booking Guide ── -->
-    <section class="section">
+    <section class="section" id="guide">
       <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">예약 · 방문 안내</h2>
+          <p class="section-lead">
+            모든 클래스는 100% 사전예약제로 운영됩니다. 아래 절차와 이용 안내를 확인하시고 편하게 예약 문의를 남겨 주세요.
+          </p>
+        </div>
         <div class="guide-grid">
           <div class="guide-block">
             <h3>예약 절차</h3>
             <ol class="steps-list">
-              <li><span class="step-num">01</span><span>위 프로그램 안내에서 원하는 클래스와 시간대를 확인해 주세요.</span></li>
+              <li><span class="step-num">01</span><span>프로그램 안내에서 원하는 클래스와 시간대를 확인해 주세요.</span></li>
               <li><span class="step-num">02</span><span>토스 예약 또는 문자(010-7591-1408)로 편하게 예약 문의를 남겨 주세요.</span></li>
               <li><span class="step-num">03</span><span>안내드리는 예약금을 입금해 주시면 일정이 확보됩니다.</span></li>
               <li><span class="step-num">04</span><span>예약 확정 안내를 받으신 뒤 편안하게 방문해 주세요.</span></li>
@@ -2639,7 +3349,7 @@
     </section>
 
     <!-- ── Location & Contact ── -->
-    <section class="section section-alt" id="visit" style="border-bottom:none;">
+    <section class="section section-alt" id="location">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title">오시는 길 · 예약 문의</h2>
@@ -2702,11 +3412,19 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer>
     <div class="wrap">
       <div class="foot-mark">AWESOME GROUND</div>
+      <nav class="foot-nav" aria-label="페이지 이동">
+        <a href="#home">홈</a>
+        <a href="#programs">프로그램</a>
+        <a href="#zen">지도자과정</a>
+        <a href="#about">대표원장</a>
+        <a href="#visit">오시는 길</a>
+      </nav>
       <div>Find your own ground. Ground — Grow — Glow.</div>
       <div>서울 마포구 백범로 134-1 공덕빌딩 602호 · 010-7591-1408</div>
     </div>
@@ -2719,7 +3437,102 @@
   </div>
 
 <script>
-  // ── 6 Program Explorer ──
+  // ── 5-Page Hash Router ──
+  const HASH_TARGETS = {
+    home: { page: "home" },
+    top: { page: "home" },
+    overview: { page: "home", el: "overview" },
+    reviews: { page: "home", el: "reviews" },
+    programs: { page: "programs" },
+    focus: { page: "programs", el: "focus" },
+    zen: { page: "zen" },
+    "awesome-zen": { page: "zen", el: "awesome-zen" },
+    about: { page: "about" },
+    director: { page: "about", el: "director" },
+    visit: { page: "visit" },
+    guide: { page: "visit", el: "guide" },
+    location: { page: "visit", el: "location" }
+  };
+  const pageEls = document.querySelectorAll("[data-page]");
+  const navLinks = document.querySelectorAll("[data-nav]");
+  let currentPage = null;
+  let lastHash = null;
+
+  function resolveHash(raw) {
+    const key = (raw || "").replace(/^#/, "").trim();
+    if (!key) return { page: "home" };
+    if (HASH_TARGETS[key]) return HASH_TARGETS[key];
+    const progMatch = key.match(/^(?:programs?|prog)[\/-](regular|personal|reset|awesomeday|rental)$/);
+    if (progMatch) return { page: "programs", prog: progMatch[1] };
+    return { page: "home" };
+  }
+
+  function showPage(page, opts) {
+    opts = opts || {};
+    const changed = page !== currentPage;
+    pageEls.forEach(el => {
+      const active = el.getAttribute("data-page") === page;
+      if (active) {
+        el.hidden = false;
+        if (changed) {
+          el.classList.remove("is-entering");
+          void el.offsetWidth;
+          el.classList.add("is-entering");
+        }
+      } else {
+        el.hidden = true;
+        el.classList.remove("is-entering");
+      }
+    });
+    navLinks.forEach(link => {
+      const active = link.getAttribute("data-nav") === page;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    currentPage = page;
+    requestAnimationFrame(() => {
+      if (opts.el) {
+        const target = document.getElementById(opts.el);
+        if (target) {
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
+  }
+
+  function applyHash() {
+    const hash = window.location.hash || "#home";
+    const target = resolveHash(hash);
+    if (target.prog) setActiveProg(target.prog);
+    if (hash === lastHash && currentPage === target.page) return;
+    lastHash = hash;
+    showPage(target.page, target);
+  }
+
+  function navigate(hash) {
+    if (window.location.hash === hash) applyHash();
+    else window.location.hash = hash;
+  }
+
+  window.addEventListener("hashchange", applyHash);
+
+  // Re-open the same link (e.g. tapping "홈" while already on #home → scroll top)
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.length < 2) return;
+    if (window.location.hash === href) {
+      e.preventDefault();
+      lastHash = null;
+      applyHash();
+    }
+  });
+
+  // ── 5 Program Explorer ──
   const progTabs = document.querySelectorAll("[data-prog-tab]");
   const progCards = document.querySelectorAll("[data-prog-card]");
   const viewAllBtn = document.getElementById("view-all-btn");
@@ -2749,15 +3562,20 @@
     viewAllBtn.textContent = showAll ? "하나씩 보기" : "전체 한눈에 펼치기";
   }
 
+  function setActiveProg(id) {
+    if (!id || !document.querySelector(`[data-prog-card="${id}"]`)) return;
+    activeProg = id;
+    showAll = false;
+    try {
+      sessionStorage.setItem("ag_active_prog", activeProg);
+      sessionStorage.setItem("ag_show_all", "0");
+    } catch (e) {}
+    renderPrograms();
+  }
+
   progTabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      activeProg = tab.getAttribute("data-prog-tab");
-      showAll = false;
-      try {
-        sessionStorage.setItem("ag_active_prog", activeProg);
-        sessionStorage.setItem("ag_show_all", "0");
-      } catch (e) {}
-      renderPrograms();
+      setActiveProg(tab.getAttribute("data-prog-tab"));
     });
   });
 
@@ -2769,21 +3587,11 @@
     renderPrograms();
   });
 
-  // Jump from overview table row directly to the program
+  // Jump from home overview table → programs page with that tab selected
   document.querySelectorAll("[data-jump]").forEach(row => {
     row.addEventListener("click", () => {
-      const id = row.getAttribute("data-jump");
-      activeProg = id;
-      showAll = false;
-      try {
-        sessionStorage.setItem("ag_active_prog", activeProg);
-        sessionStorage.setItem("ag_show_all", "0");
-      } catch (e) {}
-      renderPrograms();
-      const target = document.getElementById("programs");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      setActiveProg(row.getAttribute("data-jump"));
+      navigate("#programs");
     });
   });
 
@@ -2860,6 +3668,12 @@
       }, 90);
     });
   });
+
+  // ── Boot: deep link (#home #programs #zen #about #visit + legacy anchors) ──
+  try {
+    if (!window.location.hash) history.replaceState(null, "", "#home");
+  } catch (e) {}
+  applyHash();
 </script>
 </body>
 </html>
